@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Health Center System</title>
+    <style>
+        /* --- CSS STYLING --- */
+        body {
+            background-color: #00a844; /* Icyatsi kibisi cyo mu mafoto */
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            border: 2px solid #000;
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            color: white;
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .layout {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sidebar Menu */
+        .sidebar {
+            width: 220px;
+            background-color: white;
+            margin: 10px;
+            border: 1px solid #000;
+            height: fit-content;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar li {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .sidebar li:hover {
+            background-color: #e2e2e2;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            display: none; 
+        }
+
+        .active-content {
+            display: block;
+        }
+
+        .title-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .box {
+            width: 180px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            border: 1px solid #000;
+            padding: 5px;
+        }
+
+        .green-lime { background-color: #8db600; }
+        .brown-dark { background-color: #8b5a2b; }
+        .orange-main { background-color: #e66b23; }
+        .yellow-btn { background-color: yellow; padding: 15px; border: 1px solid #000; display: inline-block; font-weight: bold; cursor: pointer; }
+
+       
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #d4e1a1;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .footer-total {
+            background-color: #ffb700;
+            padding: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 80%;
+            padding: 8px;
+            border: 1px solid #000;
+            background-color: #8db600;
+        }
+
+        /* Settings Grid */
+        .settings-grid {
+            background-color: #8db600;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            border: 1px solid #000;
+        }
+
+        .config-btn {
+            background-color: #d4e1a1;
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <header>WELCOME TO MY PATIENT HEALTH CENTER CLINIC</header>
+
+    <div class="layout">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <ul>
+                <li onclick="showPage('dashboard')">DASHBOARD</li>
+                <li onclick="showPage('registration')">REGISTRATION</li>
+                <li onclick="showPage('patients')">PATIENTS</li>
+                <li onclick="showPage('appointments')">APPOINTMENTS</li>
+                <li onclick="showPage('reports')">REPORTS</li>
+                <li onclick="showPage('settings')">SETTINGS</li>
+            </ul>
+        </aside>
+
+        <!-- MAIN PAGES -->
+        <main id="main-area" style="flex: 1;">
+
+            <!-- PAGE 1: DASHBOARD -->
+            <section id="dashboard" class="content active-content">
+                <div class="title-text">CLINIC DASH BOARD ON april27/2026</div>
+                <div class="stats-row">
+                    <div class="box green-lime">Today patient:</div>
+                    <div class="box brown-dark">Today appointments :</div>
+                    <div class="box orange-main">Pending:</div>
+                </div>
+                <div style="background: #e8e8d5; border: 1px solid #000; padding: 20px; width: 350px;">
+                    <h3 style="text-decoration: underline;">Recent activity</h3>
+                    <p>John doe checked in</p>
+                    <p>Marie added</p>
+                    <p>Appointments scheduled</p>
+                </div>
+                <div class="yellow-btn" style="margin-top: 30px;">DONE YOUR OFFLINE ACTIVITY</div>
+            </section>
+
+            <!-- PAGE 2: REGISTRATION -->
+            <section id="registration" class="content">
+                <div class="title-text">PATIENT REGISTRATION</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number:</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Age:</label>
+                        <input type="text" style="width: 100px;">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender:</label>
+                        <input type="text" style="width: 150px; background-color: #ffdab9;">
+                    </div>
+                </div>
+                <div class="yellow-btn" style="background-color: #4c9141; color: white; margin-top: 20px;">SAVE DATA</div>
+            </section>
+
+            <!-- PAGE 3: PATIENTS LIST -->
+            <section id="patients" class="content">
+                <div class="title-text">Patients Form</div>
+                <table>
+                    <tr style="background-color: white;">
+                        <th>ID</th>
+                        <th>NAME</th>
+                        <th>GENDER</th>
+                        <th>PHONE</th>
+                        <th>ACTION</th>
+                    </tr>
+                    <tr><td>001</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>002</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>003</td><td></td><td></td><td></td><td></td></tr>
+                </table>
+                <div class="footer-total">TOTAL Patients: 3</div>
+            </section>
+
+            <!-- PAGE 4: APPOINTMENTS -->
+            <section id="appointments" class="content">
+                <div class="title-text">Appointments Management</div>
+                <table>
+                    <tr style="background-color: #8db600; color: white;">
+                        <th>Time</th>
+                        <th>Patients</th>
+                        <th>Doctor</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    <tr><td>08:00</td><td></td><td></td><td></td><td></td></tr>
+                    <tr><td>09:10</td><td></td><td></td><td></td><td></td></tr>
+                </table>
+            </section>
+
+            <!-- PAGE 5: REPORTS -->
+            <section id="reports" class="content">
+                <div class="title-text" style="font-size: 40px;">REPORT FOR ALL DAYS</div>
+                <div class="stats-row">
+                    <div class="box green-lime">TOTAL PATIENT: </div>
+                    <div class="box green-lime">APPOINTMENTS: </div>
+                    <div class="box green-lime">ATTENDING: </div>
+                </div>
+                <div style="background-color: #8db600; padding: 15px; text-align: center; font-weight: bold; border: 1px solid #000;">
+                    STATISTIC PERCENTAGE
+                </div>
+            </section>
+
+            <!-- PAGE 6: SETTINGS -->
+            <section id="settings" class="content">
+                <div class="title-text">SYSTEM SETTINGS</div>
+                <div class="settings-grid">
+                    <div class="config-btn">CONFIGURATION PANEL</div>
+                    <div class="config-btn">CLINIC NAME</div>
+                    <div class="config-btn">LANGUAGE</div>
+                    <div class="config-btn">PRINTER</div>
+                    <div class="config-btn" style="background-color: #e66b23; color: white;">SAVE SETTINGS</div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    // JavaScript ikora Navigation nta Refresh
+    function showPage(pageId) {
+        // Gabanya paji zose
+        const pages = document.querySelectorAll('.content');
+        pages.forEach(page => {
+            page.classList.remove('active-content');
+        });
+
+        // Erekana iyo ukanzeho gusa
+        document.getElementById(pageId).classList.add('active-content');
+    }
+</script>
+
+</body>
+</html>

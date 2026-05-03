@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Converter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>Converter</header>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="converter.html">Converter</a>
+<a href="history.html">History</a>
+<a href="settings.html">Settings</a>
+<a href="details.html">Details</a>
+</nav>
+
+<div class="card">
+<h2>Advanced Converter</h2>
+
+<input type="number" id="amount">
+<select id="from">
+<option>USD</option>
+<option>EUR</option>
+<option>RWF</option>
+</select>
+
+<select id="to">
+<option>RWF</option>
+<option>USD</option>
+<option>EUR</option>
+</select>
+
+<button onclick="convert()">Calculate</button>
+<p id="result"></p>
+
+</div>
+
+<footer>© 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
